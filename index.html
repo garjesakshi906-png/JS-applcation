@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>React Functional Components with Props</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .product { border: 1px solid #ccc; padding: 10px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // Functional component using props
+    function Product(props) {
+      return (
+        <div className="product">
+          <h2>{props.name}</h2>
+          <p>Price: ${props.price}</p>
+          <p>{props.description}</p>
+        </div>
+      );
+    }
+
+    // Main App component
+    function App() {
+      return (
+        <div>
+          <h1>Product Catalog</h1>
+
+          <Product 
+            name="Laptop" 
+            price="800" 
+            description="Lightweight laptop with 16GB RAM" 
+          />
+
+          <Product 
+            name="Smartphone" 
+            price="500" 
+            description="5G enabled smartphone" 
+          />
+
+          <Product 
+            name="Headphones" 
+            price="150" 
+            description="Noise-cancelling headphones" 
+          />
+        </div>
+      );
+    }
+
+    // Render App
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+
+</body>
+</html>
